@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import com.jfoenix.controls.JFXToggleButton?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1200.0" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-background-color: #D5D8DC;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aquaticplants.southernaquaticplantsfarm.Controller.ProductsFormController">
+   <children>
+      <VBox layoutX="205.0" layoutY="86.0" prefHeight="245.0" prefWidth="791.0" AnchorPane.bottomAnchor="215.0" AnchorPane.leftAnchor="205.0" AnchorPane.rightAnchor="204.0" AnchorPane.topAnchor="86.0">
+         <children>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label prefHeight="26.0" prefWidth="162.0" text="Product ID">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Label fx:id="lblProductID" prefHeight="26.0" prefWidth="179.0">
+                     <HBox.margin>
+                        <Insets top="6.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label text="Name">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtProductName" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="117.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label prefHeight="26.0" prefWidth="72.0" text="Type">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <ComboBox fx:id="cmbProductType" focusTraversable="false" prefHeight="26.0" prefWidth="230.0">
+                     <HBox.margin>
+                        <Insets left="90.0" top="8.0" />
+                     </HBox.margin>
+                  </ComboBox>
+               </children>
+               <VBox.margin>
+                  <Insets right="20.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label text="Quantity">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtProductQuantity" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="97.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label prefHeight="26.0" prefWidth="95.0" text="Sell Price">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtSellPrice" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="68.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label prefHeight="26.0" prefWidth="226.0" text="If product has a supplier ?">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="15.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXToggleButton fx:id="tglhasSupplier" onAction="#tglhasSupplierOnAction" prefHeight="17.0" prefWidth="143.0" toggleColor="#00778f" toggleLineColor="#2fc4d1" />
+               </children>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label fx:id="lblBuyPrice" prefHeight="26.0" prefWidth="95.0" text="Buy Price">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtBuyPrice" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="68.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label fx:id="lblSupplier" prefHeight="26.0" prefWidth="95.0" text="Supplier">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtSupplier" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="68.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="45.0" prefWidth="791.0">
+               <children>
+                  <JFXButton fx:id="btnReset" onAction="#btnResetOnAction" prefHeight="40.0" prefWidth="150.0" style="-fx-background-radius: 25; -fx-background-color: #1F618D; -fx-background-radius: 25;" text="Reset" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="30.0" />
+                     </HBox.margin>
+                  </JFXButton>
+                  <JFXButton fx:id="btnDelete" onAction="#btnDeleteOnAction" prefHeight="40.0" prefWidth="150.0" style="-fx-background-radius: 25; -fx-background-color: #1F618D; -fx-background-radius: 25;" text="Delete" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="35.0" />
+                     </HBox.margin>
+                  </JFXButton>
+                  <JFXButton fx:id="btnUpdate" onAction="#btnUpdateOnUpdate" prefHeight="40.0" prefWidth="150.0" style="-fx-background-radius: 25; -fx-background-color: #1F618D; -fx-background-radius: 25;" text="Update" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="35.0" />
+                     </HBox.margin>
+                  </JFXButton>
+                  <JFXButton fx:id="btnSave" onAction="#btnSaveOnAction" prefHeight="40.0" prefWidth="150.0" style="-fx-background-radius: 25; -fx-background-color: #1F618D; -fx-background-radius: 25;" text="Save" textFill="WHITE">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="35.0" />
+                     </HBox.margin>
+                  </JFXButton>
+               </children>
+               <VBox.margin>
+                  <Insets top="34.0" />
+               </VBox.margin>
+            </HBox>
+         </children>
+      </VBox>
+      <TableView fx:id="tblProducts" layoutX="163.0" layoutY="506.0" onMouseClicked="#OnclickedProductTable" prefHeight="118.0" prefWidth="874.0">
+         <columns>
+            <TableColumn fx:id="colProductID" prefWidth="99.99998474121094" text="Product Id" />
+            <TableColumn fx:id="colProductName" minWidth="0.0" prefWidth="99.20001220703125" text="Name" />
+            <TableColumn fx:id="colProductType" prefWidth="116.0" text="Type" />
+            <TableColumn fx:id="colProductQuantity" prefWidth="140.0" text="Quantity" />
+            <TableColumn fx:id="colBuyPrice" prefWidth="132.79998779296875" text="Buy Price" />
+            <TableColumn fx:id="colSellPrice" prefWidth="132.79998779296875" text="Sell Price" />
+            <TableColumn fx:id="colSupplier" prefWidth="150.40020751953125" text="Supplier" />
+         </columns>
+      </TableView>
+      <Label layoutX="532.0" layoutY="26.0" text="Products">
+         <font>
+            <Font name="Elephant" size="30.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

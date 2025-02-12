@@ -1,0 +1,88 @@
+<!-- Created with Jaspersoft Studio version 7.0.0.final using JasperReports Library version 7.0.0-b478feaa9aab4375eba71de77b4ca138ad2f62aa  -->
+<jasperReport name="OrderDetailsReport" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="80ca32b8-2b7f-41ec-b02f-c3949b61c60f">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SouthernAquaticPlantsDBConnection"/>
+	<parameter name="orderIDReport" class="java.lang.String"/>
+	<query language="SQL"><![CDATA[select * from orders where orderID =  $P{orderIDReport} ]]></query>
+	<field name="orderID" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="orderID"/>
+		<property name="com.jaspersoft.studio.field.label" value="orderID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="date"/>
+		<property name="com.jaspersoft.studio.field.label" value="date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="totalAmount" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="totalAmount"/>
+		<property name="com.jaspersoft.studio.field.label" value="totalAmount"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="customerID" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="customerID"/>
+		<property name="com.jaspersoft.studio.field.label" value="customerID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<field name="time" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="time"/>
+		<property name="com.jaspersoft.studio.field.label" value="time"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="orders"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="ae568db1-5de0-4780-8cfc-39bda87ff2b6" x="-20" y="0" width="595" height="79" fontSize="26.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[Order Report]]></text>
+		</element>
+	</title>
+	<pageHeader height="41" splitType="Stretch"/>
+	<columnHeader height="46" splitType="Stretch">
+		<element kind="staticText" uuid="7ea92d06-3970-43f9-aa43-b1053aaf96c1" mode="Transparent" x="0" y="10" width="111" height="30" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[orderID]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d70b5f3-8e7e-4f06-801e-74cad5bc9403"/>
+		</element>
+		<element kind="staticText" uuid="3c0477b2-11af-4aaf-ad8e-4ac900e955e4" mode="Transparent" x="111" y="8" width="111" height="30" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[date]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4e1c8b10-590e-4f66-99c9-71cdd163b568"/>
+		</element>
+		<element kind="staticText" uuid="1068f850-b18c-4f8c-ad14-f4044b7c20cb" mode="Transparent" x="220" y="10" width="111" height="30" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[totalAmount]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a0a20e51-57e2-4001-837e-b8fd8658b196"/>
+		</element>
+		<element kind="staticText" uuid="92c9af8d-da47-451c-a921-055fad816106" mode="Transparent" x="331" y="10" width="111" height="30" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[customerID]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d2f273d6-e1af-4f29-aa4d-529fc5119f02"/>
+		</element>
+		<element kind="staticText" uuid="1f0d11ee-2a52-4bbc-8a8f-816106ff47c7" mode="Transparent" x="444" y="10" width="111" height="30" fontSize="14.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[time]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0601ade8-3ef6-46bc-ab09-a7dad1f7ece8"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="125" splitType="Stretch">
+			<element kind="textField" uuid="2990d755-3a0f-45f1-935f-2ec90ca8dc15" mode="Transparent" x="0" y="0" width="111" height="30" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{orderID}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2d70b5f3-8e7e-4f06-801e-74cad5bc9403"/>
+			</element>
+			<element kind="textField" uuid="8e5d3fc5-caa1-408f-bfd4-531a714feba1" mode="Transparent" x="111" y="0" width="111" height="30" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{date}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4e1c8b10-590e-4f66-99c9-71cdd163b568"/>
+			</element>
+			<element kind="textField" uuid="95b62bcc-83df-40a0-a4d2-39009b471c46" mode="Transparent" x="222" y="0" width="111" height="30" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{totalAmount}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a0a20e51-57e2-4001-837e-b8fd8658b196"/>
+			</element>
+			<element kind="textField" uuid="af1311f7-6166-4e80-8588-84ec2525662e" mode="Transparent" x="333" y="0" width="111" height="30" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{customerID}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d2f273d6-e1af-4f29-aa4d-529fc5119f02"/>
+			</element>
+			<element kind="textField" uuid="2cb8d910-6dd4-4cf4-a077-715e463693b0" mode="Transparent" x="444" y="0" width="111" height="30" fontSize="14.0" hTextAlign="Center">
+				<expression><![CDATA[$F{time}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0601ade8-3ef6-46bc-ab09-a7dad1f7ece8"/>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="43" splitType="Stretch"/>
+	<pageFooter height="136" splitType="Stretch"/>
+	<summary height="63" splitType="Stretch"/>
+</jasperReport>

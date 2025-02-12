@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.jfoenix.controls.JFXButton?>
+<?import com.jfoenix.controls.JFXTextField?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1200.0" style="-fx-border-radius: 10; -fx-background-radius: 10; -fx-background-color: #D5D8DC;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aquaticplants.southernaquaticplantsfarm.Controller.EmployeeController">
+   <children>
+      <VBox layoutX="205.0" layoutY="86.0" prefHeight="230.0" prefWidth="796.0" AnchorPane.bottomAnchor="389.19999999999993" AnchorPane.leftAnchor="205.0" AnchorPane.rightAnchor="203.79999999999995" AnchorPane.topAnchor="86.0">
+         <children>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label prefHeight="26.0" prefWidth="162.0" text="Employee ID">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <Label fx:id="lblEmployeeID" prefHeight="26.0" prefWidth="179.0">
+                     <HBox.margin>
+                        <Insets top="6.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label text="Name">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtEmployeeName" onKeyTyped="#txtEmployeeNameOnKeyTyped" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="117.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label prefHeight="26.0" prefWidth="72.0" text="Address">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtEmployeeAddress" onKeyTyped="#txtEmployeeAddressOnKeyTyped" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="90.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label text="Contact">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtEmployeeContact" onKeyTyped="#txtEmployeeContactOnKeyTyped" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="103.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+            <HBox prefHeight="33.0" prefWidth="248.0">
+               <children>
+                  <Label text="Gmail">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="7.0" />
+                     </HBox.margin>
+                  </Label>
+                  <JFXTextField fx:id="txtEmployeeGmail" onKeyTyped="#txtEmployeeGmailOnKeyTyped" prefHeight="26.0" prefWidth="606.0">
+                     <HBox.margin>
+                        <Insets left="117.0" />
+                     </HBox.margin>
+                  </JFXTextField>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <HBox layoutX="237.0" layoutY="343.0" prefHeight="47.0" prefWidth="728.0">
+         <children>
+            <JFXButton fx:id="btnReset" onAction="#btnResetOnAction" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #1F618D; -fx-border-radius: 25; -fx-background-radius: 25;" text="Reset" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </JFXButton>
+            <JFXButton fx:id="btnDelete" onAction="#btnDeleteOnAction" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #1F618D; -fx-border-radius: 25; -fx-background-radius: 25;" text="Delete" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="35.0" />
+               </HBox.margin>
+            </JFXButton>
+            <JFXButton fx:id="btnUpdate" onAction="#btnUpdateOnUpdate" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #1F618D; -fx-border-radius: 25; -fx-background-radius: 25;" text="Update" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="35.0" />
+               </HBox.margin>
+            </JFXButton>
+            <JFXButton fx:id="btnSave" onAction="#btnSaveOnAction" prefHeight="40.0" prefWidth="150.0" style="-fx-background-color: #1F618D; -fx-border-radius: 25; -fx-background-radius: 25;" text="Save" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="35.0" />
+               </HBox.margin>
+            </JFXButton>
+         </children>
+      </HBox>
+      <TableView fx:id="tblEmployee" layoutX="163.0" layoutY="433.0" onMouseClicked="#OnclickedEmployeeTable" prefHeight="181.0" prefWidth="874.0">
+         <columns>
+            <TableColumn fx:id="colEmployeeID" prefWidth="143.99996948242188" text="Employee Id" />
+            <TableColumn fx:id="colEmployeeName" minWidth="0.0" prefWidth="204.00006103515625" text="Name" />
+            <TableColumn fx:id="colEmployeeAddress" prefWidth="177.60000610351562" text="Address" />
+            <TableColumn fx:id="colEmployeeContact" prefWidth="160.800048828125" text="Contact" />
+            <TableColumn fx:id="colEmployeeGmail" prefWidth="184.80002441406248" text="Gmail" />
+         </columns>
+      </TableView>
+      <Label layoutX="527.0" layoutY="24.0" text="Employee">
+         <font>
+            <Font name="Elephant" size="30.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>

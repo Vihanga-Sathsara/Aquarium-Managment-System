@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1200.0" style="-fx-background-color: #D5D8DC; -fx-border-radius: 10; -fx-background-radius: 10;" xmlns="http://javafx.com/javafx/23" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.aquaticplants.southernaquaticplantsfarm.Controller.PortfolioController">
+   <children>
+      <Label layoutX="109.0" layoutY="32.0" prefHeight="187.0" prefWidth="291.0" style="-fx-background-radius: 35; -fx-border-color: black; -fx-border-radius: 35;" />
+      <Label layoutX="209.0" layoutY="41.0" text="Income">
+         <font>
+            <Font name="Elephant" size="24.0" />
+         </font>
+      </Label>
+      <Label layoutX="497.0" layoutY="32.0" prefHeight="187.0" prefWidth="291.0" style="-fx-background-radius: 35; -fx-border-color: black; -fx-border-radius: 35;" />
+      <Label layoutX="569.0" layoutY="41.0" text="Orders Count">
+         <font>
+            <Font name="Elephant" size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblIncome" layoutX="177.0" layoutY="117.0" prefHeight="32.0" prefWidth="212.0">
+         <font>
+            <Font name="Elephant" size="25.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblOrderCount" layoutX="606.0" layoutY="110.0" prefHeight="32.0" prefWidth="91.0">
+         <font>
+            <Font name="Elephant" size="25.0" />
+         </font>
+      </Label>
+      <Label layoutX="878.0" layoutY="32.0" prefHeight="187.0" prefWidth="291.0" style="-fx-background-radius: 35; -fx-border-color: black; -fx-border-radius: 35;" />
+      <Label layoutX="906.0" layoutY="41.0" text="Appointment Count">
+         <font>
+            <Font name="Elephant" size="24.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblAppointmentCount" layoutX="978.0" layoutY="117.0" prefHeight="32.0" prefWidth="91.0">
+         <font>
+            <Font name="Elephant" size="25.0" />
+         </font>
+      </Label>
+      <BarChart fx:id="barchartAppointmentCount" animated="false" layoutX="81.0" layoutY="244.0" legendVisible="false" prefHeight="400.0" prefWidth="1084.0" style="-fx-bar-gap: 2;" title="Appointments &amp; Orders" verticalGridLinesVisible="false" verticalZeroLineVisible="false">
+        <xAxis>
+          <CategoryAxis side="BOTTOM" />
+        </xAxis>
+        <yAxis>
+          <NumberAxis side="LEFT" />
+        </yAxis>
+      </BarChart>
+      <Label layoutX="119.0" layoutY="117.0" prefHeight="32.0" prefWidth="57.0" text="RS.">
+         <font>
+            <Font name="Elephant" size="25.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
