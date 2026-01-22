@@ -14,9 +14,9 @@ public class OrderDetailsDTO {
     private int quantity;
     private double totalPrice;
 
-    public OrderDetailsDTO(String productID,String productName, int quantity, double totalPrice) {
+    public OrderDetailsDTO(String orderID,String productID, int quantity, double totalPrice) {
+        this.orderID = orderID;
         this.productID = productID;
-        this.productName = productName;
         this.quantity = quantity;
         this.totalPrice = totalPrice;
     }

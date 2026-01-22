@@ -1,15 +1,9 @@
 package com.aquaticplants.southernaquaticplantsfarm.dao.custom.impl;
 
 import com.aquaticplants.southernaquaticplantsfarm.Entity.Order;
-import com.aquaticplants.southernaquaticplantsfarm.Entity.OrderDetail;
 import com.aquaticplants.southernaquaticplantsfarm.dao.SQLUtil;
 import com.aquaticplants.southernaquaticplantsfarm.dao.custom.OrderDAO;
-import com.aquaticplants.southernaquaticplantsfarm.dao.custom.OrderDetailDAO;
-import com.aquaticplants.southernaquaticplantsfarm.db.DBConnection;
-import com.aquaticplants.southernaquaticplantsfarm.dto.BillingFormDTO;
 import com.aquaticplants.southernaquaticplantsfarm.util.CrudUtil;
-
-import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -18,7 +12,6 @@ import java.util.Map;
 
 public class OrderDAOImpl implements OrderDAO {
 
-    OrderDetailDAO orderDetailDAO = new OrderDetailDAOImpl();
     @Override
     public ArrayList<Order> getAll() throws SQLException, ClassNotFoundException {
         ResultSet rst = CrudUtil.execute("SELECT * FROM orders");

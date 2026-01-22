@@ -60,7 +60,6 @@ public class QueryDAOImpl implements QueryDAO {
                     rst.getInt("quantity"),
                     rst.getDouble("totalPrice")
             );
-
             orderDetails.add(orderDetail);
         }
 

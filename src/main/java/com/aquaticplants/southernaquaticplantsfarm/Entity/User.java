@@ -2,13 +2,15 @@ package com.aquaticplants.southernaquaticplantsfarm.Entity;
 
 import lombok.*;
 
+import java.io.Serializable;
+
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
-public class User {
+public class User implements Serializable {
     private String userID;
     private String userName;
     private String jobRole;

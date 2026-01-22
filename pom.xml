@@ -28,6 +28,7 @@
       <version>5.2.3</version> <!-- Adjust based on compatibility -->
     </dependency>
 
+
     <!-- https://mvnrepository.com/artifact/org.apache.logging.log4j/log4j-core -->
     <dependency>
       <groupId>org.apache.logging.log4j</groupId>

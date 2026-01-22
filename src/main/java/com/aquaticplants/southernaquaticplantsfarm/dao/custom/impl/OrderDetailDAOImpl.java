@@ -4,7 +4,6 @@ import com.aquaticplants.southernaquaticplantsfarm.Entity.OrderDetail;
 import com.aquaticplants.southernaquaticplantsfarm.dao.QueryDAOImpl;
 import com.aquaticplants.southernaquaticplantsfarm.dao.SQLUtil;
 import com.aquaticplants.southernaquaticplantsfarm.dao.custom.OrderDetailDAO;
-import com.aquaticplants.southernaquaticplantsfarm.util.CrudUtil;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -46,8 +45,6 @@ public class OrderDetailDAOImpl implements OrderDetailDAO {
         return "";
     }
 
-
-
     @Override
     public boolean saveOrderDetailsList(OrderDetail orderDetailsList) throws SQLException, ClassNotFoundException {
 
@@ -65,8 +62,6 @@ public class OrderDetailDAOImpl implements OrderDetailDAO {
         return true;
     }
 
-
-
     @Override
     public ArrayList<OrderDetail> findProduct(String id) throws SQLException, ClassNotFoundException {
         return queryDAO.findProduct(id);
@@ -74,23 +69,21 @@ public class OrderDetailDAOImpl implements OrderDetailDAO {
 
     @Override
     public double calculateTotalIncome() throws SQLException, ClassNotFoundException {
-        ResultSet rst = CrudUtil.execute("SELECT SUM(totalPrice) AS total_income FROM ordersdetail");
+        ResultSet rst = SQLUtil.execute("SELECT SUM(totalAmount) AS total_income FROM orders");
 
         if (rst.next()) {
-            return rst.getDouble("total_income"); // Retrieve the total income from the result set
+            return rst.getDouble("total_income");
         }
         return 0.0;
     }
 
     @Override
     public int countOrder() throws SQLException, ClassNotFoundException {
-        ResultSet rst = CrudUtil.execute("SELECT COUNT(*) AS total_orders FROM ordersdetail");
+        ResultSet rst = SQLUtil.execute("SELECT COUNT(*) AS total_orders FROM orders");
 
         if (rst.next()) {
             return rst.getInt("total_orders");
         }
         return 0;
     }
-
-
 }

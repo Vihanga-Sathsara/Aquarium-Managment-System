@@ -1,6 +1,7 @@
 package com.aquaticplants.southernaquaticplantsfarm.Controller;
 
-import com.aquaticplants.southernaquaticplantsfarm.Model.LoginFormModel;
+import com.aquaticplants.southernaquaticplantsfarm.bo.BOFactory;
+import com.aquaticplants.southernaquaticplantsfarm.bo.custom.UserBO;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXPasswordField;
 import com.jfoenix.controls.JFXTextField;
@@ -20,12 +21,11 @@ import java.util.ResourceBundle;
 
 public class LoginFormController implements Initializable {
 
-    private final LoginFormModel loginFormModel;
+
+    private final UserBO userBO = (UserBO) BOFactory.getInstance().getBO(BOFactory.BOType.USER);
 
 
-    public LoginFormController() {
-        this.loginFormModel = new LoginFormModel();
-    }
+
 
     @FXML
     private JFXButton btnLogin;
@@ -57,7 +57,7 @@ public class LoginFormController implements Initializable {
         }
 
         try{
-            String jobRole = loginFormModel.checkLogin(inputUserName, inputPassword);
+            String jobRole = userBO.checkLogin(inputUserName, inputPassword);
 
             if(jobRole.equals("Admin")){
                 Stage currentStage = (Stage) btnLogin.getScene().getWindow();

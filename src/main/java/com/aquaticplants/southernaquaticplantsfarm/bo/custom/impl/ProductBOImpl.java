@@ -4,15 +4,19 @@ import com.aquaticplants.southernaquaticplantsfarm.Entity.Product;
 import com.aquaticplants.southernaquaticplantsfarm.bo.custom.ProductBO;
 import com.aquaticplants.southernaquaticplantsfarm.dao.DAOFactory;
 import com.aquaticplants.southernaquaticplantsfarm.dao.custom.ProductFormDAO;
+import com.aquaticplants.southernaquaticplantsfarm.dao.custom.ProductsDetailDAO;
+import com.aquaticplants.southernaquaticplantsfarm.db.DBConnection;
 import com.aquaticplants.southernaquaticplantsfarm.dto.ProductsFormDTO;
 import com.aquaticplants.southernaquaticplantsfarm.dto.TM.ProductsFormTM;
 
+import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class ProductBOImpl implements ProductBO {
 
     ProductFormDAO productFormDAO = (ProductFormDAO) DAOFactory.getInstance().getDAO(DAOFactory.DAOType.PRODUCT);
+    ProductsDetailDAO productsDetailDAO = (ProductsDetailDAO) DAOFactory.getInstance().getDAO(DAOFactory.DAOType.PRODUCTDETAIL);
 
     @Override
     public ArrayList<ProductsFormTM> checkLowQuantity() throws SQLException, ClassNotFoundException {
@@ -50,20 +54,92 @@ public class ProductBOImpl implements ProductBO {
     }
 
     @Override
-    public boolean saveProduct(ProductsFormDTO productsFormDTO) throws SQLException, ClassNotFoundException {
-       Product product = new Product(productsFormDTO.getProductID(), productsFormDTO.getProductName(), productsFormDTO.getProductType(), productsFormDTO.getQuantity(), productsFormDTO.getBuyPrice(),productsFormDTO.getSellPrice(), productsFormDTO.getSupplier());
-       return productFormDAO.save(product);
+    public boolean saveProduct(ProductsFormDTO productsFormDTO) throws SQLException {
+        Product product = new Product(productsFormDTO.getProductID(), productsFormDTO.getProductName(), productsFormDTO.getProductType(), productsFormDTO.getQuantity(), productsFormDTO.getBuyPrice(),productsFormDTO.getSellPrice(), productsFormDTO.getSupplier());
+
+        Connection connection = null;
+
+        try {
+            connection = DBConnection.getInstance().getConnection();
+            connection.setAutoCommit(false);
+            boolean isSaved =  productFormDAO.save(product);
+
+            if(isSaved){
+                boolean isProductDetailSaved =  productsDetailDAO.save(product);
+
+                if(isProductDetailSaved){
+                    connection.commit();
+                    return true;
+                }
+            }
+            connection.rollback();
+            return false;
+        }catch (Exception e) {
+            assert connection != null;
+            connection.rollback();
+            return false;
+        } finally {
+            assert connection != null;
+            connection.setAutoCommit(true);
+        }
     }
 
     @Override
-    public boolean deleteProduct(String productID) throws SQLException, ClassNotFoundException{
-        return productFormDAO.delete(productID);
+    public boolean deleteProduct(String productID) throws SQLException{
+        Connection connection = null;
+        try {
+
+            connection = DBConnection.getInstance().getConnection();
+            connection.setAutoCommit(false);
+
+            boolean isProductDeleted = productsDetailDAO.delete(productID);
+
+            if (isProductDeleted) {
+                return productFormDAO.delete(productID);
+            }
+            connection.rollback();
+            return false;
+        } catch (Exception e) {
+            assert connection != null;
+            connection.rollback();
+            return false;
+        } finally {
+            assert connection != null;
+            connection.setAutoCommit(true);
+        }
     }
 
     @Override
     public boolean updateProduct(ProductsFormDTO productsFormDTO) throws SQLException, ClassNotFoundException {
         Product product = new Product(productsFormDTO.getProductID(), productsFormDTO.getProductName(), productsFormDTO.getProductType(), productsFormDTO.getQuantity(), productsFormDTO.getBuyPrice(),productsFormDTO.getSellPrice(), productsFormDTO.getSupplier());
-        return productFormDAO.update(product);
+
+        Connection connection = null;
+        try {
+            connection = DBConnection.getInstance().getConnection();
+            connection.setAutoCommit(false);
+
+            boolean isProductDetailUpdate = productsDetailDAO.update(product);
+
+            if (isProductDetailUpdate) {
+
+                boolean isProductUpdate =  productsDetailDAO.update(product);
+                if (isProductUpdate) {
+                    connection.commit();
+                    return true;
+                }
+            }
+            connection.rollback();
+            return false;
+        } catch (Exception e) {
+            assert connection != null;
+            connection.rollback();
+            return false;
+        } finally {
+            assert connection != null;
+            connection.setAutoCommit(true);
+        }
+
+
     }
 
     @Override

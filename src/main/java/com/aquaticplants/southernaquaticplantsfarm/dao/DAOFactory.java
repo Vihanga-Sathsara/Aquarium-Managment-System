@@ -12,7 +12,7 @@ public class DAOFactory {
     }
 
     public enum DAOType {
-        PRODUCT,CUSTOMER,SUPPLIER,EMPLOYEE,APPOINTMENT,USER,ORDER,ORDERDETAIL
+        PRODUCT,CUSTOMER,SUPPLIER,EMPLOYEE,APPOINTMENT,USER,ORDER,ORDERDETAIL,PRODUCTDETAIL
     }
 
     public SuperDAO getDAO(DAOType daoType) {
@@ -33,6 +33,8 @@ public class DAOFactory {
                     return new OrderDAOImpl();
                 case ORDERDETAIL:
                     return new OrderDetailDAOImpl();
+                case PRODUCTDETAIL:
+                    return new ProductsDetailDAOImpl();
                 default:
                     return null;
         }

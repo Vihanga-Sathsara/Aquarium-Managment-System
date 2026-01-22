@@ -9,6 +9,7 @@ import com.aquaticplants.southernaquaticplantsfarm.dto.UserDTO;
 import com.aquaticplants.southernaquaticplantsfarm.util.CrudUtil;
 
 import java.sql.Connection;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -23,34 +24,13 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public boolean save(User user) throws SQLException, ClassNotFoundException {
-        Connection connection = null;
-        try {
-            connection = DBConnection.getInstance().getConnection();
-            connection.setAutoCommit(false);
-
-            boolean isUserSaved = SQLUtil.execute("INSERT INTO user VALUES (?,?,?,?,?)",
+            return SQLUtil.execute("INSERT INTO user VALUES (?,?,?,?,?)",
                     user.getUserID(),
                     user.getUserName(),
                     user.getJobRole(),
                     user.getPassword(),
                     user.getGmail()
             );
-
-            if (isUserSaved) {
-                boolean isEmployeeDetailUpdate = employeeDAOImpl.updateUserID(user);
-                if (isEmployeeDetailUpdate) {
-                    connection.commit();
-                    return true;
-                }
-            }
-            connection.rollback();
-            return false;
-        } catch (Exception e) {
-            connection.rollback();
-            return false;
-        } finally {
-            connection.setAutoCommit(true);
-        }
     }
 
     @Override
@@ -68,29 +48,7 @@ public class UserDAOImpl implements UserDAO {
 
     @Override
     public boolean delete(String userID) throws SQLException, ClassNotFoundException {
-
-        Connection connection = null;
-
-        try {
-            connection = DBConnection.getInstance().getConnection();
-            connection.setAutoCommit(false);
-            boolean isUpdateEmployee = employeeDAOImpl.deleteUserID(userID);
-
-            if(isUpdateEmployee){
-                boolean isDelete = SQLUtil.execute("DELETE FROM user WHERE userID=?",userID);
-                if(isDelete){
-                    connection.commit();
-                    return true;
-                }
-            }
-            connection.rollback();
-            return false;
-        }catch (Exception e) {
-            connection.rollback();
-            return false;
-        } finally {
-            connection.setAutoCommit(true);
-        }
+               return SQLUtil.execute("DELETE FROM user WHERE userID=?",userID);
     }
 
     @Override
@@ -109,5 +67,47 @@ public class UserDAOImpl implements UserDAO {
                 user.getNewPassword(),
                 user.getAccGmail()
         );
+    }
+    private String jobRole = "";
+    private String gmail = "";
+
+    @Override
+    public String checkLogin(String username, String password) throws ClassNotFoundException {
+
+            try(ResultSet rst = SQLUtil.execute("SELECT userName,userPassword,jobRole FROM user WHERE userName = ? and userPassword = ?",username,password)) {
+                if(rst.next()) {
+                    String storedUserName = rst.getString("userName");
+                    String storedUserPassword = rst.getString("userPassword");
+
+                    if (storedUserName.equals(username) && storedUserPassword.equals(password)) {
+                        jobRole = rst.getString("jobRole");
+                    } else {
+                        jobRole = "";
+                    }
+                }
+            } catch (Exception e) {
+               throw new ClassNotFoundException();
+            }
+        return jobRole;
+    }
+
+    @Override
+    public String checkUser(String username) throws ClassNotFoundException {
+
+
+      try(ResultSet rst = SQLUtil.execute("SELECT userName,userGmail FROM user WHERE userName = ?",username)){
+          if(rst.next()){
+                    String storedUserName = rst.getString("userName");
+
+                    if(storedUserName.equals(username)){
+                        gmail = rst.getString("userGmail");
+                    } else {
+                        gmail = "";
+                    }
+                }
+          } catch (Exception e) {
+                throw new ClassNotFoundException();
+          }
+        return gmail;
     }
 }

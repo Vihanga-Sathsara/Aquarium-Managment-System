@@ -1,6 +1,8 @@
 package com.aquaticplants.southernaquaticplantsfarm.Entity;
 
 import lombok.*;
+
+import java.io.Serializable;
 import java.sql.Date;
 import java.sql.Time;
 
@@ -9,7 +11,7 @@ import java.sql.Time;
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
-public class Appointment {
+public class Appointment implements Serializable {
         private String appointmentID;
         private String customerID;
         private Date date;

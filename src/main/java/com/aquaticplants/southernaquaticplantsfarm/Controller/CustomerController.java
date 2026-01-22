@@ -272,7 +272,6 @@ public class CustomerController implements Initializable {
 
     private String generateNewId() {
         try {
-
             String lastId =customerBO.getNewCustomerID();
             if (lastId != null) {
                 String substring = lastId.substring(2);

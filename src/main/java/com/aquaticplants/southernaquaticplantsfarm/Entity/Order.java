@@ -2,6 +2,7 @@ package com.aquaticplants.southernaquaticplantsfarm.Entity;
 
 import lombok.*;
 
+import java.io.Serializable;
 import java.sql.Date;
 import java.sql.Time;
 import java.util.ArrayList;
@@ -11,7 +12,7 @@ import java.util.ArrayList;
 @NoArgsConstructor
 @AllArgsConstructor
 @ToString
-public class Order {
+public class Order implements Serializable {
     private String orderID;
     private Date orderDate;
     private Double totalBill;

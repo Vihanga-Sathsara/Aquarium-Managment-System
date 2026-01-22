@@ -1,6 +1,6 @@
 package com.aquaticplants.southernaquaticplantsfarm.Controller;
 
-import com.aquaticplants.southernaquaticplantsfarm.Model.*;
+
 import com.aquaticplants.southernaquaticplantsfarm.bo.BOFactory;
 import com.aquaticplants.southernaquaticplantsfarm.bo.custom.CustomerBO;
 import com.aquaticplants.southernaquaticplantsfarm.bo.custom.OrderBO;
@@ -388,7 +388,6 @@ public class BillingFormController implements Initializable {
                         cartTM.getTotalPrice()
                 );
                 orderDetailsDTOS.add(orderDetailsDTO);
-
             }
 
             BillingFormDTO billingFormDTO = new BillingFormDTO(orderID, date, totalBill, customerID, time);

@@ -14,8 +14,6 @@ import com.aquaticplants.southernaquaticplantsfarm.util.CrudUtil;
 
 public class SupplierDAOImpl implements SupplierDAO {
 
-    ProductsDetailDAOImpl productsDetailDAOImpl = new ProductsDetailDAOImpl();
-
     @Override
     public ArrayList<Supplier> getAll() throws SQLException, ClassNotFoundException {
 
@@ -47,29 +45,7 @@ public class SupplierDAOImpl implements SupplierDAO {
 
     @Override
     public boolean delete(String supplierID) throws SQLException, ClassNotFoundException {
-
-        Connection connection = null;
-
-        try {
-            connection = DBConnection.getInstance().getConnection();
-            connection.setAutoCommit(false);
-            boolean isProductDetailDelete = productsDetailDAOImpl.updateSupplierID(supplierID);
-
-            if(isProductDetailDelete){
-               boolean isDelete =   SQLUtil.execute("DELETE FROM supplier WHERE supplierID = ?",supplierID);
-                if(isDelete){
-                    connection.commit();
-                    return true;
-                }
-            }
-            connection.rollback();
-            return false;
-        }catch (Exception e) {
-            connection.rollback();
-            return false;
-        } finally {
-            connection.setAutoCommit(true);
-        }
+        return SQLUtil.execute("DELETE FROM supplier WHERE supplierID = ?",supplierID);
     }
 
     @Override

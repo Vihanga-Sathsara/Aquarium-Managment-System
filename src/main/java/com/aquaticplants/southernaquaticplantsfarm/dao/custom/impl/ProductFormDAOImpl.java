@@ -3,18 +3,13 @@ package com.aquaticplants.southernaquaticplantsfarm.dao.custom.impl;
 import com.aquaticplants.southernaquaticplantsfarm.dao.QueryDAOImpl;
 import com.aquaticplants.southernaquaticplantsfarm.dao.SQLUtil;
 import com.aquaticplants.southernaquaticplantsfarm.dao.custom.ProductFormDAO;
-import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import com.aquaticplants.southernaquaticplantsfarm.Entity.Product;
-import com.aquaticplants.southernaquaticplantsfarm.db.DBConnection;
-import com.aquaticplants.southernaquaticplantsfarm.util.CrudUtil;
-
 
 public class ProductFormDAOImpl implements ProductFormDAO {
 
-    ProductsDetailDAOImpl productsDetailDAOImpl = new ProductsDetailDAOImpl();
     QueryDAOImpl queryDAOImpl = new QueryDAOImpl();
 
     public ArrayList<Product> checkQuantity() {
@@ -40,7 +35,7 @@ public class ProductFormDAOImpl implements ProductFormDAO {
 
     @Override
     public boolean reduceQty(int Quantity, String productID) throws SQLException, ClassNotFoundException {
-        return CrudUtil.execute(
+        return SQLUtil.execute(
                 "UPDATE product SET productQuantity = productQuantity - ? WHERE productID = ? ",
                 Quantity, productID
         );
@@ -54,44 +49,15 @@ public class ProductFormDAOImpl implements ProductFormDAO {
     @Override
     public boolean save(Product product) throws SQLException, ClassNotFoundException {
 
-        Connection connection = null;
+        return SQLUtil.execute("INSERT INTO product VALUES (?,?,?,?,?,?)",product.getProductID(),product.getProductName(),product.getProductType(),product.getQuantity(),product.getBuyPrice(),product.getSellPrice());
 
-        try {
-            connection = DBConnection.getInstance().getConnection();
-            connection.setAutoCommit(false);
-            boolean isSaved =  SQLUtil.execute("INSERT INTO product VALUES (?,?,?,?,?,?)",product.getProductID(),product.getProductName(),product.getProductType(),product.getQuantity(),product.getBuyPrice(),product.getSellPrice());
-
-            if(isSaved){
-                boolean isProductDetailSaved =  productsDetailDAOImpl.save(product);
-
-                if(isProductDetailSaved){
-                    connection.commit();
-                    return true;
-                }
-            }
-            connection.rollback();
-            return false;
-        }catch (Exception e) {
-            connection.rollback();
-            return false;
-        } finally {
-            connection.setAutoCommit(true);
-        }
     }
 
 
     @Override
     public boolean update(Product product) throws SQLException, ClassNotFoundException{
-        Connection connection = null;
-        try {
-            connection = DBConnection.getInstance().getConnection();
-            connection.setAutoCommit(false);
 
-            boolean isProductDetailUpdate = productsDetailDAOImpl.update(product);
-
-            if (isProductDetailUpdate) {
-
-                boolean isProductUpdate =  SQLUtil.execute("UPDATE product SET productName = ?, productType = ?, productQuantity = ?,BuyPrice = ?, sellPrice = ?  WHERE productID = ?",
+                return  SQLUtil.execute("UPDATE product SET productName = ?, productType = ?, productQuantity = ?,BuyPrice = ?, sellPrice = ?  WHERE productID = ?",
                         product.getProductName(),
                         product.getProductType(),
                         product.getQuantity(),
@@ -99,42 +65,11 @@ public class ProductFormDAOImpl implements ProductFormDAO {
                         product.getSellPrice(),
                         product.getProductID()
                 );
-                if (isProductUpdate) {
-                    connection.commit();
-                    return true;
-                }
-            }
-            connection.rollback();
-            return false;
-        } catch (Exception e) {
-            connection.rollback();
-            return false;
-        } finally {
-            connection.setAutoCommit(true);
-        }
     }
 
     @Override
     public boolean delete(String productID) throws SQLException, ClassNotFoundException {
-        Connection connection = null;
-        try {
-
-            connection = DBConnection.getInstance().getConnection();
-            connection.setAutoCommit(false);
-
-              boolean isProductDeleted = productsDetailDAOImpl.delete(productID);
-
-            if (isProductDeleted) {
-                return SQLUtil.execute("DELETE FROM product WHERE productID = ?",productID);
-            }
-            connection.rollback();
-            return false;
-        } catch (Exception e) {
-            connection.rollback();
-            return false;
-        } finally {
-            connection.setAutoCommit(true);
-        }
+        return SQLUtil.execute("DELETE FROM product WHERE productID = ?",productID);
     }
 
 

@@ -10,10 +10,6 @@ import com.aquaticplants.southernaquaticplantsfarm.dao.custom.OrderDetailDAO;
 import com.aquaticplants.southernaquaticplantsfarm.db.DBConnection;
 import com.aquaticplants.southernaquaticplantsfarm.dto.BillingFormDTO;
 import com.aquaticplants.southernaquaticplantsfarm.dto.OrderDetailsDTO;
-import com.aquaticplants.southernaquaticplantsfarm.dto.ProductDetailDTO;
-import com.aquaticplants.southernaquaticplantsfarm.dto.ProductsFormDTO;
-
-
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -23,22 +19,11 @@ public class OrderBOImpl implements OrderBO {
 
     OrderDAO orderDAO = (OrderDAO) DAOFactory.getInstance().getDAO(DAOFactory.DAOType.ORDER);
     OrderDetailDAO orderDetailDAO = (OrderDetailDAO) DAOFactory.getInstance().getDAO(DAOFactory.DAOType.ORDERDETAIL);
+
     @Override
     public String generateNewOrderId() throws SQLException, ClassNotFoundException {
         return orderDAO.generateNewId();
     }
-
-    @Override
-    public boolean save(BillingFormDTO billingFormDTO) throws SQLException, ClassNotFoundException {
-       Order order = new Order(billingFormDTO.getOrderID(),billingFormDTO.getOrderDate(),billingFormDTO.getTotalBill(),billingFormDTO.getCustomerID(),billingFormDTO.getOrderTime());
-       return orderDAO.save(order);
-    }
-
-    @Override
-    public ArrayList<OrderDetail> getData(ArrayList<OrderDetailsDTO> orderDetailsDTOS) throws SQLException, ClassNotFoundException {
-        return null;
-    }
-
 
     @Override
     public boolean saveOrderDetails(BillingFormDTO billingFormDTO) throws SQLException, ClassNotFoundException {
@@ -50,36 +35,36 @@ public class OrderBOImpl implements OrderBO {
             Order order = new Order(billingFormDTO.getOrderID(),billingFormDTO.getOrderDate(),billingFormDTO.getTotalBill(),billingFormDTO.getCustomerID(),billingFormDTO.getOrderTime());
             boolean isOrderSaved = orderDAO.save(order);
 
+            boolean isOrderDetailsSaved = false;
+
             if (isOrderSaved) {
-                System.out.println("Order Saved");
 
-            ArrayList<OrderDetailsDTO> orderDetailsDTOS = billingFormDTO.getOrderDetailsDTOS();
-            for (OrderDetailsDTO orderDetailsDTO : orderDetailsDTOS) {
-                OrderDetail orderDetail = new OrderDetail();
-                orderDetail.setOrderID(orderDetailsDTO.getOrderID());
-                orderDetail.setProductID(orderDetailsDTO.getProductID());
-                orderDetail.setQuantity(orderDetailsDTO.getQuantity());
-                orderDetail.setTotalPrice(orderDetailsDTO.getTotalPrice());
+                ArrayList<OrderDetailsDTO> orderDetailsDTOS = billingFormDTO.getOrderDetailsDTOS();
+                for (OrderDetailsDTO orderDetailsDTO : orderDetailsDTOS) {
+                    OrderDetail orderDetail = new OrderDetail();
+                    orderDetail.setOrderID(orderDetailsDTO.getOrderID());
+                    orderDetail.setProductID(orderDetailsDTO.getProductID());
+                    orderDetail.setQuantity(orderDetailsDTO.getQuantity());
+                    orderDetail.setTotalPrice(orderDetailsDTO.getTotalPrice());
 
 
-                boolean isOrderDetailsSaved = orderDetailDAO.saveOrderDetailsList(orderDetail);
-                System.out.println(isOrderDetailsSaved);
-
-                if (isOrderDetailsSaved) {
-                    connection.commit();
-                    return true;
+                    isOrderDetailsSaved = orderDetailDAO.saveOrderDetailsList(orderDetail);
                 }
-            }
-            }
 
-
+            }
+            if (isOrderDetailsSaved) {
+                connection.commit();
+                return true;
+            }
 
             connection.rollback();
             return false;
         } catch (Exception e) {
+            assert connection != null;
             connection.rollback();
             return false;
         } finally {
+            assert connection != null;
             connection.setAutoCommit(true);
         }
     }
@@ -107,9 +92,10 @@ public class OrderBOImpl implements OrderBO {
         ArrayList<OrderDetailsDTO> orderDetailsDTOS = new ArrayList<>();
         for (OrderDetail orderDetail : orderDetails) {
             OrderDetailsDTO orderDetailsDTO = new OrderDetailsDTO();
-            orderDetailsDTO.setOrderID(orderDetail.getOrderID());
             orderDetailsDTO.setProductID(orderDetail.getProductID());
             orderDetailsDTO.setProductName(orderDetail.getProductName());
+            orderDetailsDTO.setQuantity(orderDetail.getQuantity());
+            orderDetailsDTO.setTotalPrice(orderDetail.getTotalPrice());
             orderDetailsDTOS.add(orderDetailsDTO);
         }
         return orderDetailsDTOS;
@@ -128,6 +114,18 @@ public class OrderBOImpl implements OrderBO {
     @Override
     public Map<String, Integer> getOrdersGroupedByDate() throws SQLException, ClassNotFoundException {
         return orderDAO.getOrdersGroupedByDate();
+    }
+
+    @Override
+    public OrderDetail getData(ArrayList<OrderDetailsDTO> orderDetailsDTOS) {
+        OrderDetail orderDetail = new OrderDetail();
+        for (OrderDetailsDTO orderDetailsDTO : orderDetailsDTOS) {
+            orderDetail.setOrderID(orderDetailsDTO.getOrderID());
+            orderDetail.setProductID(orderDetailsDTO.getProductID());
+            orderDetail.setQuantity(orderDetailsDTO.getQuantity());
+            orderDetail.setTotalPrice(orderDetailsDTO.getTotalPrice());
+        }
+        return orderDetail;
     }
 
 

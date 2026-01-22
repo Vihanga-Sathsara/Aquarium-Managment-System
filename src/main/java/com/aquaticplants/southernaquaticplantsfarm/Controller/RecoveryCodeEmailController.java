@@ -1,6 +1,7 @@
 package com.aquaticplants.southernaquaticplantsfarm.Controller;
 
-import com.aquaticplants.southernaquaticplantsfarm.Model.LoginFormModel;
+import com.aquaticplants.southernaquaticplantsfarm.bo.BOFactory;
+import com.aquaticplants.southernaquaticplantsfarm.bo.custom.UserBO;
 import com.jfoenix.controls.JFXButton;
 import com.jfoenix.controls.JFXTextField;
 import javafx.fxml.FXML;
@@ -27,7 +28,7 @@ import java.util.ResourceBundle;
 
 public class RecoveryCodeEmailController implements Initializable {
 
-    private final LoginFormModel loginFormModel = new LoginFormModel();
+    private final UserBO userBO = (UserBO) BOFactory.getInstance().getBO(BOFactory.BOType.USER);
 
     @FXML
     private JFXButton btnSend;
@@ -51,7 +52,7 @@ public class RecoveryCodeEmailController implements Initializable {
     void btnSendOnAction(ActionEvent event) throws SQLException, ClassNotFoundException {
 
        String userName = txtUserName.getText();
-       String employeeEmail = loginFormModel.checkUser(userName);
+       String employeeEmail = userBO.checkUser(userName);
 
         if(employeeEmail.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.ERROR, "You haven't any account...!");
@@ -85,7 +86,7 @@ public class RecoveryCodeEmailController implements Initializable {
 
     void sendEmailWithGmail(String to, String subject, String body) {
         final String FROM = "sandeepay79@gmail.com";
-        String PASSWORD = "vcurikmpoekjroij";
+        String PASSWORD = "ukhmbboniuagksgx";
 
         // Create a new Properties object to hold configuration settings for the SMTP (Simple Mail Transfer Protocol) connection
         Properties props = new Properties();

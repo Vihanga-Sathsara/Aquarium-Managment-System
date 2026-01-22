@@ -4,6 +4,7 @@ package com.aquaticplants.southernaquaticplantsfarm.Entity;
 import com.aquaticplants.southernaquaticplantsfarm.dto.OrderDetailsDTO;
 import lombok.*;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 
 
@@ -12,7 +13,7 @@ import java.util.ArrayList;
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
-public class OrderDetail {
+public class OrderDetail implements Serializable {
     private String orderID;
     private String productID;
     private String productName;

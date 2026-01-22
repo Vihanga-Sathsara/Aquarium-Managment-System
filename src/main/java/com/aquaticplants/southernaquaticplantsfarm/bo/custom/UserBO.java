@@ -12,4 +12,6 @@ public interface UserBO extends SuperBO {
     boolean deleteUser(String id) throws SQLException,ClassNotFoundException;
     boolean saveUser(UserDTO userDTO) throws SQLException,ClassNotFoundException;
     boolean updatePassword(UserDTO userDTO) throws SQLException, ClassNotFoundException;
+    String checkLogin(String username, String password) throws SQLException, ClassNotFoundException;
+    String checkUser(String username) throws SQLException, ClassNotFoundException;
 }
